@@ -23,7 +23,10 @@ const SwatchSkeleton = () => (
 );
 
 /** Favourites first, the rest in the order the server gave. */
-const favoritesFirst = <T extends { id: string }>(items: T[], ids: string[]) => [
+const favoritesFirst = <T extends { id: string }>(
+  items: T[],
+  ids: string[],
+) => [
   ...items.filter((x) => ids.includes(x.id)),
   ...items.filter((x) => !ids.includes(x.id)),
 ];
@@ -139,17 +142,18 @@ function ColorPicker({
           <p className="text-sm font-medium">{selected.name}</p>
           {selected.shades.length > 0 && (
             <div className="mt-2 grid grid-cols-6 gap-2">
-              {[{ name: selected.name, hex: selected.hex }, ...selected.shades].map(
-                (shade) => (
-                  <Swatch
-                    key={shade.name}
-                    hex={shade.hex}
-                    name={shade.name}
-                    active={shade.hex === hex}
-                    onPick={() => onPick(shade.hex, selected)}
-                  />
-                ),
-              )}
+              {[
+                { name: selected.name, hex: selected.hex },
+                ...selected.shades,
+              ].map((shade) => (
+                <Swatch
+                  key={shade.name}
+                  hex={shade.hex}
+                  name={shade.name}
+                  active={shade.hex === hex}
+                  onPick={() => onPick(shade.hex, selected)}
+                />
+              ))}
             </div>
           )}
         </div>

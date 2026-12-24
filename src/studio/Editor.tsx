@@ -16,14 +16,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { API_URL } from '../config/env';
 import type { Project } from '../api/types';
 import { Button, ButtonLink } from '../components/Button';
@@ -162,7 +155,9 @@ export function Editor({
   const changeWall = (next: Partial<Wall>, changeKey?: string) =>
     change(
       {
-        walls: design.walls.map((w, i) => (i === index ? { ...w, ...next } : w)),
+        walls: design.walls.map((w, i) =>
+          i === index ? { ...w, ...next } : w,
+        ),
       },
       changeKey && `${changeKey}-${index}`,
     );
@@ -267,7 +262,15 @@ export function Editor({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const onShapeChange = useCallback((count: number) => setCorners(count), []);
+  // A half-finished shape is dropped when the user does something else.
+  const chooseTool = (next: Tool) => {
+    canvas.current?.cancelShape();
+    setTool(next);
+  };
+  const toggleCompare = () => {
+    canvas.current?.cancelShape();
+    setCompare(compare === null ? 0.5 : null);
+  };
 
   const hint =
     compare !== null
@@ -327,7 +330,7 @@ export function Editor({
           variant="outline"
           aria-pressed={compare !== null}
           className="aria-pressed:bg-brand-600 aria-pressed:text-white"
-          onClick={() => setCompare(compare === null ? 0.5 : null)}
+          onClick={toggleCompare}
         >
           <SplitSquareHorizontal size={18} /> Before / after
         </Button>
@@ -369,7 +372,7 @@ export function Editor({
             <Segmented
               label="Tool"
               value={tool}
-              onChange={setTool}
+              onChange={chooseTool}
               options={[
                 { value: 'brush', label: 'Brush', icon: Brush },
                 { value: 'polygon', label: 'Corners', icon: Pentagon },
@@ -459,7 +462,7 @@ export function Editor({
                 compare={compare}
                 onCompare={setCompare}
                 onStep={addStep}
-                onShapeChange={onShapeChange}
+                onShapeChange={setCorners}
               />
             </div>
           </div>

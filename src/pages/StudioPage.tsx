@@ -25,7 +25,10 @@ export default function StudioPage() {
   const photos = usePhotos();
   const photoId = newPhotoId ?? project.data?.photoId;
   const file = usePhotoFile(photoId ?? '', photoId !== undefined);
-  const [opened, setOpened] = useState<{ photo: ImageBitmap; initial: Design }>();
+  const [opened, setOpened] = useState<{
+    photo: ImageBitmap;
+    initial: Design;
+  }>();
   const [broken, setBroken] = useState(false);
 
   const photoName = photos.data?.find((p) => p.id === newPhotoId)?.name;

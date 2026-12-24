@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../lib/cx';
+import { useObjectUrl } from '../lib/useObjectUrl';
 import { usePhotoFile } from '../queries';
 import { Skeleton } from './Skeleton';
 
@@ -15,8 +16,8 @@ export function PhotoImage({
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
-  const [url, setUrl] = useState<string>();
   const { data, isError } = usePhotoFile(id, seen);
+  const url = useObjectUrl(data);
 
   useEffect(() => {
     if (!holder.current) return;
@@ -27,13 +28,6 @@ export function PhotoImage({
     observer.observe(holder.current);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!data) return;
-    const address = URL.createObjectURL(data);
-    setUrl(address);
-    return () => URL.revokeObjectURL(address);
-  }, [data]);
 
   return (
     <div ref={holder} className={cx('overflow-hidden', className)}>

@@ -12,10 +12,7 @@ const tidy = (value: number) =>
 /** Adds a point to x, y, x, y… and skips it when it is almost where the last one was. */
 export function addPoint(points: number[], x: number, y: number): number[] {
   const [lastX, lastY] = points.slice(-2);
-  if (
-    points.length &&
-    Math.hypot(x - lastX, y - lastY) < MIN_DISTANCE
-  )
+  if (points.length && Math.hypot(x - lastX, y - lastY) < MIN_DISTANCE)
     return points;
   if (points.length >= MAX_NUMBERS) return points;
   return [...points, tidy(x), tidy(y)];

@@ -21,10 +21,7 @@ export const startHistory = (present: Design): History => ({
   future: [],
 });
 
-export function historyReducer(
-  state: History,
-  action: HistoryAction,
-): History {
+export function historyReducer(state: History, action: HistoryAction): History {
   const { past, present, future } = state;
   switch (action.type) {
     case 'change': {

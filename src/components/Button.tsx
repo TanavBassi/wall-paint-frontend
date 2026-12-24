@@ -7,7 +7,8 @@ const VARIANTS = {
   primary:
     'bg-linear-to-b from-brand-600 to-brand-700 text-white shadow-md shadow-brand-700/25 hover:from-brand-700 hover:to-brand-800',
   light: 'bg-white text-brand-700 hover:bg-brand-50',
-  outline: 'border border-line bg-white/70 hover:border-brand-300 hover:bg-white',
+  outline:
+    'border border-line bg-white/70 hover:border-brand-300 hover:bg-white',
   ghost: 'hover:bg-brand-600/10',
   danger: 'bg-danger text-white hover:brightness-90',
 };
@@ -54,7 +55,9 @@ export function Button({
       className={look({ variant, size }, className)}
       {...rest}
     >
-      {loading && <LoaderCircle size={18} className="animate-spin" aria-hidden />}
+      {loading && (
+        <LoaderCircle size={18} className="animate-spin" aria-hidden />
+      )}
       {children}
     </button>
   );

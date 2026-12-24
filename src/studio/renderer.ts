@@ -68,11 +68,7 @@ export class DesignRenderer {
     const { data } = ctx.getImageData(0, 0, width, height);
     this.light = new Uint8Array(width * height);
     for (let i = 0; i < this.light.length; i++)
-      this.light[i] = luminance(
-        data[i * 4],
-        data[i * 4 + 1],
-        data[i * 4 + 2],
-      );
+      this.light[i] = luminance(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
   }
 
   /** Draws the photo with all its painted walls on `target`. */

@@ -37,7 +37,11 @@ export function AppShell({ items, area }: { items: NavItem[]; area?: string }) {
               {label}
             </NavLink>
           ))}
-          <button type="button" onClick={logout} className={`${item} lg:hidden`}>
+          <button
+            type="button"
+            onClick={logout}
+            className={`${item} lg:hidden`}
+          >
             <LogOut size={20} aria-hidden /> Logout
           </button>
         </nav>

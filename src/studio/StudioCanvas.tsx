@@ -8,7 +8,18 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Circle, Group, Image, Label, Layer, Line, Rect, Stage, Tag, Text } from 'react-konva';
+import {
+  Circle,
+  Group,
+  Image,
+  Label,
+  Layer,
+  Line,
+  Rect,
+  Stage,
+  Tag,
+  Text,
+} from 'react-konva';
 import { createCanvas } from '../lib/image';
 import { addPoint, MAX_NUMBERS, toPixels } from './points';
 import type { DesignRenderer } from './renderer';
@@ -137,18 +148,10 @@ export function StudioCanvas({
     changeCorners([]);
   };
 
-  // A half-finished shape belongs to the corner tool only.
   const drawingShape = tool === 'polygon' && compare === null;
-  useEffect(() => {
-    if (drawingShape) return;
-    setCorners([]);
-    setPointer(null);
-    onShapeChange(0);
-  }, [drawingShape, onShapeChange]);
 
   useImperativeHandle(ref, () => ({
-    zoom: (factor) =>
-      zoomAt(factor, { x: size.width / 2, y: size.height / 2 }),
+    zoom: (factor) => zoomAt(factor, { x: size.width / 2, y: size.height / 2 }),
     fit: () => setView(fitView(size)),
     finishShape,
     cancelShape: () => changeCorners([]),
@@ -201,10 +204,7 @@ export function StudioCanvas({
     }
     const nearStart =
       corners.length >= 6 &&
-      Math.hypot(
-        (at[0] - corners[0]) * width,
-        (at[1] - corners[1]) * height,
-      ) *
+      Math.hypot((at[0] - corners[0]) * width, (at[1] - corners[1]) * height) *
         view.scale <
         14;
     if (nearStart) finishShape();
@@ -301,11 +301,7 @@ export function StudioCanvas({
               <Line
                 points={
                   pointer
-                    ? [
-                        ...cornerPixels,
-                        pointer[0] * width,
-                        pointer[1] * height,
-                      ]
+                    ? [...cornerPixels, pointer[0] * width, pointer[1] * height]
                     : cornerPixels
                 }
                 closed
@@ -359,7 +355,12 @@ export function StudioCanvas({
               >
                 {/* Wider than it looks, so it is easy to grab with a finger. */}
                 <Rect x={-24 * px} width={48 * px} height={height} />
-                <Rect x={-1.5 * px} width={3 * px} height={height} fill="#fff" />
+                <Rect
+                  x={-1.5 * px}
+                  width={3 * px}
+                  height={height}
+                  fill="#fff"
+                />
                 <Circle
                   y={height / 2}
                   radius={20 * px}

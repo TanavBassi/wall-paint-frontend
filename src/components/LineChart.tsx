@@ -31,8 +31,7 @@ export function LineChart({
   const [active, setActive] = useState<number | null>(null);
   const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
   const x = (i: number) =>
-    PAD.left +
-    (i * (W - PAD.left - PAD.right)) / Math.max(1, dates.length - 1);
+    PAD.left + (i * (W - PAD.left - PAD.right)) / Math.max(1, dates.length - 1);
   const y = (value: number) =>
     PAD.top + (1 - value / max) * (H - PAD.top - PAD.bottom);
   // The dates are days, not moments, so no time zone may move them.

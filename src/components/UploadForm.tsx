@@ -1,8 +1,9 @@
 import { ImageUp } from 'lucide-react';
-import { type DragEvent, type SyntheticEvent, useEffect, useState } from 'react';
+import { type DragEvent, type SyntheticEvent, useState } from 'react';
 import type { Photo } from '../api/types';
 import { cx } from '../lib/cx';
 import { isSupportedImage, shrinkPhoto } from '../lib/image';
+import { useObjectUrl } from '../lib/useObjectUrl';
 import { useSettings, useUploadPhoto } from '../queries';
 import { Button } from './Button';
 import { Checkbox, Field } from './Field';
@@ -18,20 +19,10 @@ export function UploadForm({
   const settings = useSettings();
   const upload = useUploadPhoto();
   const [file, setFile] = useState<File>();
-  const [preview, setPreview] = useState<string>();
+  const preview = useObjectUrl(file);
   const [error, setError] = useState('');
   const [preparing, setPreparing] = useState(false);
   const [over, setOver] = useState(false);
-
-  useEffect(() => {
-    if (!file) return;
-    const address = URL.createObjectURL(file);
-    setPreview(address);
-    return () => {
-      URL.revokeObjectURL(address);
-      setPreview(undefined);
-    };
-  }, [file]);
 
   const choose = (chosen?: File) => {
     if (!chosen) return;
@@ -69,6 +60,8 @@ export function UploadForm({
 
   return (
     <form onSubmit={(e) => void onSubmit(e)} className="space-y-4">
+      {/* Clicking and the keyboard work through the input. Dropping a file is an extra. */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -92,7 +85,7 @@ export function UploadForm({
           <>
             <img
               src={preview}
-              alt="The photo you chose"
+              alt="Your room"
               className="max-h-72 w-full object-contain"
             />
             <span className="glass absolute right-3 bottom-3 rounded-lg px-3 py-1.5 text-sm font-semibold">

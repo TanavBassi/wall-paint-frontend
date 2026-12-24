@@ -114,8 +114,7 @@ export function TextArea({
   hideLabel,
   className,
   ...input
-}: WrapProps &
-  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'>) {
+}: WrapProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'>) {
   const id = useId();
   return (
     <Wrap {...{ id, label, hint, hideLabel, className }}>

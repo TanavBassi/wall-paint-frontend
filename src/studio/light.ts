@@ -5,12 +5,14 @@ import type { Finish } from '../api/types';
  * the new colour gets darker by the same amount. Day and night light can be added here later,
  * because nothing else in the editor knows about light.
  */
-const FINISHES: Record<Finish, { contrast: number; max: number; shine: number }> =
-  {
-    matte: { contrast: 0.9, max: 1.15, shine: 0 },
-    satin: { contrast: 1, max: 1.3, shine: 40 },
-    glossy: { contrast: 1.15, max: 1.5, shine: 110 },
-  };
+const FINISHES: Record<
+  Finish,
+  { contrast: number; max: number; shine: number }
+> = {
+  matte: { contrast: 0.9, max: 1.15, shine: 0 },
+  satin: { contrast: 1, max: 1.3, shine: 40 },
+  glossy: { contrast: 1.15, max: 1.5, shine: 110 },
+};
 
 export interface LightTable {
   /** How much of the paint colour is left, for each brightness 0 to 255 of the photo. */

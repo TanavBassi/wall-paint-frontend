@@ -36,7 +36,12 @@ export function Modal({
         <h2 id={id} className="text-xl">
           {title}
         </h2>
-        <Button variant="ghost" size="icon" aria-label="Close" onClick={onClose}>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Close"
+          onClick={onClose}
+        >
           <X size={20} />
         </Button>
       </div>
