@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+/*
+ * The shared look of the website. Change a value here and every page follows.
+ * "--color-brand-600" gives Tailwind the classes bg-brand-600, text-brand-600 and so on.
+ */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --color-brand-50: #f8f4ff;
+  --color-brand-100: #f0e8fe;
+  --color-brand-200: #e0d2fd;
+  --color-brand-300: #c7adfa;
+  --color-brand-400: #a77df3;
+  --color-brand-500: #8b4fea;
+  --color-brand-600: #7431d8;
+  --color-brand-700: #6322bd;
+  --color-brand-800: #4f1c98;
+  --color-brand-900: #34126a;
+
+  --color-ink: #17111f;
+  --color-muted: #5d566b;
+  --color-line: #e4ddef;
+  --color-danger: #b4233a;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+
+  --shadow-glass: 0 12px 40px -16px rgb(79 28 152 / 0.28);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-ink font-sans antialiased;
+    background-color: var(--color-brand-50);
+  }
+
+  /* Soft colours behind the glass. Without something to blur, glass is only grey. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(40rem 32rem at 8% 0%, #d9c4ff 0%, transparent 70%),
+      radial-gradient(36rem 30rem at 95% 18%, #ffdfee 0%, transparent 70%),
+      radial-gradient(44rem 34rem at 70% 105%, #cfdcff 0%, transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label:has(input:not(:disabled)),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: #776f86;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* A glass pane: see-through white, blurred background, bright edge. */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(20px) saturate(1.4);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: white;
+    backdrop-filter: none;
+  }
+}
+
+/* Text boxes and drop-down lists. */
+@utility control {
+  @apply border-line rounded-control w-full border bg-white/85 px-3.5 py-2.5 text-base;
+  &:focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px var(--color-brand-200);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+}
+
+@utility skeleton {
+  @apply rounded-control animate-pulse;
+  background-color: rgb(116 49 216 / 0.13);
+}
+
+@utility card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}

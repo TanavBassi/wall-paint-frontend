@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Your own private overrides. The shared .env files hold no secrets.
+.env.local
+.env.*.local
